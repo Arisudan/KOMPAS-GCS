@@ -110,70 +110,15 @@ class TestConfiguration(unittest.TestCase):
         errors = self.config.validate_config()
         self.assertEqual(len(errors), 0)  # Should have no errors with defaults
 
-def run_basic_tests():
-    """Run basic functionality tests"""
-    print("KOMPAS ground control station - Basic Tests")
-    print("=" * 50)
-    
-    # Test imports
-    try:
-        print("Testing imports...")
+class TestDroneConnection(unittest.TestCase):
+    """Test the connection object without touching the network"""
+
+    def test_object_creation(self):
+        """Creating a connection does not connect"""
         from communication.wifi_connection import DroneConnection
-        from control.drone_controller import DroneController  # noqa: F401
-        from utils.telemetry_parser import TelemetryParser
-        from utils.safety_manager import SafetyManager  # noqa: F401
-        from config.settings import ConfigManager
-        print("✓ All modules imported successfully")
-    except ImportError as e:
-        print(f"✗ Import error: {e}")
-        return False
-    
-    # Test configuration
-    try:
-        print("\nTesting configuration...")
-        config = ConfigManager()
-        drone_ip = config.get('network.drone_ip', 'default')
-        print(f"✓ Configuration loaded (drone IP: {drone_ip})")
-    except Exception as e:
-        print(f"✗ Configuration error: {e}")
-        return False
-    
-    # Test telemetry parser
-    try:
-        print("\nTesting telemetry parser...")
-        parser = TelemetryParser()
-        test_data = "bat:75 h:150 vgx:10 temp:25"
-        parsed = parser.parse(test_data)
-        print(f"✓ Telemetry parsed (battery: {parsed.get('battery', 'N/A')}%)")
-    except Exception as e:
-        print(f"✗ Telemetry parser error: {e}")
-        return False
-    
-    # Test mock connection
-    try:
-        print("\nTesting mock connection...")
-        DroneConnection("127.0.0.1", 8889, 8890)
-        # Don't actually connect, just test object creation
-        print("✓ Connection object created successfully")
-    except Exception as e:
-        print(f"✗ Connection creation error: {e}")
-        return False
-    
-    print("\n" + "=" * 50)
-    print("✓ All basic tests passed!")
-    print("\nNext steps:")
-    print("1. Connect your drone")
-    print("2. Run: python main.py")
-    print("3. Click 'Connect' in the application")
-    
-    return True
+        connection = DroneConnection("127.0.0.1", 8889, 8890)
+        self.assertEqual(connection.drone_ip, "127.0.0.1")
+        self.assertFalse(connection.is_connected)
 
 if __name__ == "__main__":
-    # Run basic tests
-    if len(sys.argv) > 1 and sys.argv[1] == "--unittest":
-        # Run unittest suite
-        unittest.main(argv=[''], exit=False, verbosity=2)
-    else:
-        # Run basic functionality tests
-        success = run_basic_tests()
-        sys.exit(0 if success else 1)
+    unittest.main(verbosity=2)
