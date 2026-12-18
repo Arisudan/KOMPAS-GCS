@@ -20,7 +20,7 @@ reports, documentation fixes and code are all welcome.
 git clone https://github.com/vishwagw/KOMPAS-autonomy.git
 cd KOMPAS-autonomy
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt pytest
+pip install -r requirements.txt -r requirements-dev.txt pytest
 python -m pytest           # all tests run without hardware
 pip install ruff && ruff check .   # lint; CI runs the same check
 python main.py --sim       # try your change in the simulator
