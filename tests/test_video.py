@@ -6,7 +6,6 @@ Tests video streaming, HUD overlay, and recording functionality
 
 import sys
 import os
-import time
 import cv2
 import numpy as np
 
@@ -22,8 +21,8 @@ def test_video_components():
     try:
         print("Testing video imports...")
         from communication.video_stream import VideoStream, HUDOverlay
-        from utils.video_recorder import VideoRecorder, TelemetryVideoAnalyzer
-        from gui.video_window import VideoWindow
+        from utils.video_recorder import VideoRecorder, TelemetryVideoAnalyzer  # noqa: F401
+        from gui.video_window import VideoWindow  # noqa: F401
         print("✓ Video modules imported successfully")
     except ImportError as e:
         print(f"✗ Video import error: {e}")
@@ -106,8 +105,8 @@ def test_video_components():
         frame = np.random.randint(0, 255, (480, 640, 3), dtype=np.uint8)
         
         # Test basic OpenCV operations
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        resized = cv2.resize(frame, (320, 240))
+        cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        cv2.resize(frame, (320, 240))
         
         # Test text overlay
         cv2.putText(frame, "TEST", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)

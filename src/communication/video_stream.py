@@ -11,7 +11,6 @@ import time
 import logging
 from typing import Optional, Callable, Tuple, Dict, Any
 from queue import Queue, Empty
-import struct
 
 class VideoStream:
     """Manages video streaming from the drone camera"""
@@ -190,7 +189,7 @@ class VideoStream:
         # Add to queue (drop old frames if queue is full)
         try:
             self.frame_queue.put_nowait(frame)
-        except:
+        except Exception:
             # Queue full, drop oldest frame
             try:
                 self.frame_queue.get_nowait()
@@ -394,11 +393,6 @@ class HUDOverlay:
         """Draw artificial horizon"""
         center_x, center_y = width // 2, height // 2
         horizon_width = 200
-        horizon_height = 100
-        
-        # Draw horizon background
-        horizon_rect = (center_x - horizon_width//2, center_y - horizon_height//2,
-                       horizon_width, horizon_height)
         
         # Calculate horizon line based on pitch and roll
         pitch_offset = int(pitch * 2)  # Scale pitch

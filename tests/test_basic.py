@@ -7,7 +7,7 @@ Tests core functionality without requiring actual drone connection
 import sys
 import os
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock
 
 # Add src directory to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
@@ -18,7 +18,6 @@ class TestDroneController(unittest.TestCase):
     
     def setUp(self):
         """Set up test environment"""
-        from communication.wifi_connection import DroneConnection
         from control.drone_controller import DroneController
         
         # Create mock connection
@@ -120,9 +119,9 @@ def run_basic_tests():
     try:
         print("Testing imports...")
         from communication.wifi_connection import DroneConnection
-        from control.drone_controller import DroneController
+        from control.drone_controller import DroneController  # noqa: F401
         from utils.telemetry_parser import TelemetryParser
-        from utils.safety_manager import SafetyManager
+        from utils.safety_manager import SafetyManager  # noqa: F401
         from config.settings import ConfigManager
         print("✓ All modules imported successfully")
     except ImportError as e:
@@ -153,7 +152,7 @@ def run_basic_tests():
     # Test mock connection
     try:
         print("\nTesting mock connection...")
-        connection = DroneConnection("127.0.0.1", 8889, 8890)
+        DroneConnection("127.0.0.1", 8889, 8890)
         # Don't actually connect, just test object creation
         print("✓ Connection object created successfully")
     except Exception as e:

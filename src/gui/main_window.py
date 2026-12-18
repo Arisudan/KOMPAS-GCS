@@ -8,10 +8,10 @@ from tkinter import ttk, messagebox, scrolledtext
 import threading
 import time
 import logging
-from typing import Optional, Dict, Any
+from typing import Optional
 
 from communication.wifi_connection import DroneConnection
-from control.drone_controller import DroneController, FlightMode
+from control.drone_controller import DroneController
 from utils.keyboard import KEY_BINDINGS, shortcut_hint
 from utils.telemetry_parser import TelemetryParser
 from utils.telemetry_logger import TelemetryLogger
@@ -134,7 +134,7 @@ class DroneControllerGUI:
         # Set window icon (if available)
         try:
             self.root.iconbitmap("icon.ico")
-        except:
+        except Exception:
             pass
 
         # Configure styles

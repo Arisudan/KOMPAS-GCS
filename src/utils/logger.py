@@ -5,7 +5,6 @@ Sets up structured logging for the application
 
 import logging
 import logging.handlers
-import os
 from pathlib import Path
 from typing import Optional
 

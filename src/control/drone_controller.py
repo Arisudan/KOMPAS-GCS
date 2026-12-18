@@ -170,7 +170,7 @@ class DroneController:
             self.emergency_stop_active = True
             self.logger.warning("EMERGENCY STOP ACTIVATED")
 
-            response = self.connection.send_command("emergency", timeout=2.0)
+            self.connection.send_command("emergency", timeout=2.0)
 
             self.is_flying = False
             self.current_mode = FlightMode.LAND

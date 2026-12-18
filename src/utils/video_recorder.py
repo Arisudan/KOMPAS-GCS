@@ -7,7 +7,6 @@ import cv2
 import numpy as np
 import json
 import time
-import threading
 import logging
 from typing import Optional, Dict, Any, List
 from pathlib import Path
