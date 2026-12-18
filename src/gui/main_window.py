@@ -18,6 +18,7 @@ from utils.telemetry_logger import TelemetryLogger
 from utils.safety_manager import SafetyManager, SafetyLevel
 from utils.preflight import PreflightChecker, CheckStatus
 from gui.video_window import VideoWindow
+from kompas_version import __version__
 
 class DroneControllerGUI:
     """Main application window for drone control"""
@@ -121,7 +122,7 @@ class DroneControllerGUI:
     def setup_gui(self):
         """Initialize the main GUI window"""
         self.root = tk.Tk()
-        title = "KOMPAS ground control station"
+        title = f"KOMPAS ground control station {__version__}"
         if self.simulator_mode:
             title += "  [FLIGHT SIMULATOR]"
         self.root.title(title)

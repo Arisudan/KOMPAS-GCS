@@ -14,6 +14,7 @@ import logging
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 from gui.main_window import DroneControllerGUI
+from kompas_version import __version__
 from utils.logger import level_from_config, setup_logging
 from config.settings import load_config
 
@@ -30,6 +31,7 @@ def ipv4_address(value: str) -> str:
 
 def parse_args():
     parser = argparse.ArgumentParser(description="KOMPAS ground station")
+    parser.add_argument("--version", action="version", version=f"KOMPAS {__version__}")
     parser.add_argument("--sim", action="store_true",
                         help="Flight Simulator Mode: fly a simulated drone on this machine")
     parser.add_argument("--config", help="Path to a config YAML (overrides KOMPAS_CONFIG)")
@@ -88,7 +90,7 @@ def main():
     setup_logging()
     logger = logging.getLogger(__name__)
     
-    logger.info("Starting KOMPAS ground control station")
+    logger.info("Starting KOMPAS ground control station %s", __version__)
     
     sim_drone = None
     try:
